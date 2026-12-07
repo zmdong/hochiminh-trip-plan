@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>胡志明行程 1216 文輕｜2026/12/16–12/20</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #1a2420;
+      --muted: #5f6f68;
+      --line: #d5e0d8;
+      --paper: #f3efe6;
+      --snow: #ffffff;
+      --teal: #1f6b56;
+      --teal-deep: #134536;
+      --coral: #b85a3a;
+      --sand: #e8dfd0;
+      --mist: #e8f0eb;
+      --ok: #2f6b4f;
+      --shadow: 0 16px 40px rgba(28, 50, 40, 0.1);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    .day, section { scroll-margin-top: 18px; }
+    body {
+      font-family: "Noto Sans TC", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(900px 480px at 0% -5%, rgba(31, 107, 86, 0.14), transparent 55%),
+        radial-gradient(700px 420px at 100% 0%, rgba(184, 90, 58, 0.1), transparent 50%),
+        linear-gradient(180deg, #e4ebe6 0%, var(--paper) 38%, #ebe4da 100%);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    .wrap {
+      width: min(1040px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 32px 0 72px;
+    }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      min-height: clamp(380px, 52vw, 520px);
+      color: #fff;
+      isolation: isolate;
+      box-shadow: var(--shadow);
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 28%;
+      display: block;
+      transform: scale(1.03);
+      animation: heroDrift 18s ease-in-out infinite alternate;
+    }
+    .hero-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(19, 69, 54, 0.12) 0%, rgba(19, 69, 54, 0.08) 42%, rgba(19, 69, 54, 0.55) 68%, rgba(15, 40, 32, 0.88) 100%);
+    }
+    @keyframes heroDrift {
+      from { transform: scale(1.03) translate3d(0, 0, 0); }
+      to { transform: scale(1.08) translate3d(1%, -0.8%, 0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-bg img { animation: none; transform: none; }
+    }
+    @media print {
+      .hero {
+        min-height: 360px;
+        break-inside: avoid;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .hero-bg img {
+        animation: none;
+        transform: none;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .hero-bg::after,
+      .hero-copy {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .nav { position: static; backdrop-filter: none; }
+    }
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+      padding: 28px 28px 26px;
+      display: grid;
+      gap: 10px;
+      background: linear-gradient(180deg, transparent, rgba(12, 32, 26, 0.35) 30%, rgba(12, 32, 26, 0.55));
+    }
+    .hero-badge {
+      display: inline-flex;
+      width: fit-content;
+      padding: 5px 9px;
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 999px;
+      font-size: 8px;
+      letter-spacing: 0.06em;
+      background: rgba(255,255,255,0.12);
+    }
+    .hero h1 {
+      font-family: Fraunces, "Noto Sans TC", serif;
+      font-size: clamp(17px, 3.1vw, 25px);
+      font-weight: 700;
+      line-height: 1.25;
+      max-width: 18em;
+      text-shadow: 0 2px 18px rgba(0,0,0,0.35);
+    }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+    .hero-meta .chip {
+      padding: 5px 9px;
+      font-size: 9px;
+    }
+    .chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.22);
+      font-size: 13px;
+    }
+    .chip a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 22px 0 28px;
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+      background: rgba(243, 239, 230, 0.92);
+      padding: 10px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+    }
+    .nav-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      align-self: center;
+      margin-right: 4px;
+    }
+    .nav a {
+      text-decoration: none;
+      color: var(--teal-deep);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: var(--snow);
+      border: 1px solid var(--line);
+    }
+    .nav a:hover { background: var(--mist); }
+    section {
+      background: var(--snow);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px 20px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(28, 50, 40, 0.04);
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .section-head h2 {
+      font-family: Fraunces, "Noto Sans TC", serif;
+      font-size: 22px;
+      color: var(--teal-deep);
+    }
+    .section-head .hint { color: var(--muted); font-size: 13px; }
+    a.gmap {
+      color: var(--teal-deep);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+    }
+    a.gmap:hover { color: var(--coral); }
+    .overview {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+    .ov-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      background: linear-gradient(180deg, #faf8f3, #f3f8f5);
+      text-decoration: none;
+      color: inherit;
+    }
+    .ov-card:hover { border-color: #a8c4b6; }
+    .ov-card .d { font-weight: 900; color: var(--teal); font-size: 13px; }
+    .ov-card .t { font-weight: 700; margin-top: 4px; font-size: 14px; }
+    .ov-card .s { color: var(--muted); font-size: 12px; margin-top: 4px; }
+    .day {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      background: var(--snow);
+    }
+    .day-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 14px 16px;
+      background: linear-gradient(90deg, #e7f2ec, #f7f2ec);
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+    .day-head h3 { font-size: 16px; font-weight: 800; }
+    .day-head .sub { color: var(--muted); font-size: 13px; margin-top: 4px; max-width: 46rem; }
+    .day-body { padding: 8px 8px 12px; }
+    .slot {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+    }
+    .slot:hover { background: #f7faf8; }
+    .slot .time {
+      font-weight: 800;
+      color: var(--teal);
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+    }
+    .slot .what { font-weight: 600; }
+    .slot .detail { color: var(--muted); font-size: 13px; margin-top: 2px; }
+    .slot.placeholder .time,
+    .slot.placeholder .what { color: #a8b4be; font-weight: 500; }
+    .slot.move .what { font-weight: 500; color: var(--muted); }
+    .alt {
+      margin: 2px 12px 10px 108px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #f6f4ef;
+      border: 1px dashed #cfc6b6;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    .alt strong { color: #6a5f4f; font-size: 12px; }
+    .alt p + p { margin-top: 6px; }
+    .tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-right: 4px;
+      vertical-align: 1px;
+    }
+    .tag-cash { background: #fef3c7; color: #92400e; }
+    .tag-card { background: #dbeafe; color: #1e3a8a; }
+    .tag-in { background: #d1fae5; color: #065f46; }
+    .tag-out { background: #f3f4f6; color: #6b7280; }
+    .grid2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .info-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      background: var(--mist);
+    }
+    .info-card h4 { font-size: 15px; margin-bottom: 6px; }
+    .info-card p, .info-card li { font-size: 13px; color: var(--muted); }
+    .info-card ul { margin-left: 1.1em; }
+    .food-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      background: #faf9f6;
+    }
+    .food-card h4 { font-size: 15px; margin-bottom: 6px; }
+    .food-meta { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+    .food-card p { font-size: 13px; color: var(--muted); }
+    .food-card .must { margin-top: 6px; font-size: 13px; }
+    table.simple {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    table.simple th, table.simple td {
+      border-bottom: 1px solid var(--line);
+      padding: 8px 6px;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.simple th { color: var(--muted); font-weight: 700; font-size: 12px; }
+    details.grab {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 14px;
+      background: #faf9f6;
+    }
+    details.grab summary {
+      cursor: pointer;
+      font-weight: 800;
+      color: var(--teal-deep);
+    }
+    .foot {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 8px;
+    }
+    @media (max-width: 640px) {
+      .hero { min-height: 340px; }
+      .hero-copy { padding: 22px 18px 20px; }
+      .slot { grid-template-columns: 78px 1fr; }
+      .alt { margin-left: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <img src="LINE_ALBUM_越夜越耶_261110_4.jpg" alt="" />
+      </div>
+      <div class="hero-copy">
+        <div class="hero-badge">GROUP TRIP · 胡志明 · 6 人 · 1216 文輕</div>
+        <h1>胡志明五日行程（1216 文輕）<br />2026／12／16–20</h1>
+        <div class="hero-meta">
+          <div class="chip">🗓 12/16（三）→ 12/20（日）</div>
+          <div class="chip">✈ JX713／JX714 · T2↔T2</div>
+          <div class="chip">📍 <a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Ho%20Chi%20Minh%20City" target="_blank" rel="noopener">胡志明市</a></div>
+          <div class="chip">🚗 GrabCar 7 人座</div>
+          <div class="chip">無晚間 KTV</div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="nav">
+      <div class="nav-title">目錄</div>
+      <a href="#overview">總覽</a>
+      <a href="#day1">D1</a>
+      <a href="#day2">D2</a>
+      <a href="#day3">D3</a>
+      <a href="#day4">D4</a>
+      <a href="#day5">D5</a>
+      <a href="#flights">航班</a>
+      <a href="#stay">民宿</a>
+      <a href="#food">美食</a>
+      <a href="#night">夜晚</a>
+      <a href="#grab">Grab</a>
+    </nav>
+
+    <section id="overview">
+      <div class="section-head">
+        <h2>五日總覽</h2>
+        <div class="hint">點卡片跳到當日・1216 文輕（無晚間 KTV）</div>
+      </div>
+      <div class="overview">
+        <a class="ov-card" href="#day1"><div class="d">Day 1｜12/16 三</div><div class="t">抵達 → 書街 → Pasteur</div><div class="s">精釀聊天・無 KTV</div></a>
+        <a class="ov-card" href="#day2"><div class="d">Day 2｜12/17 四</div><div class="t">南山 → Miu Miu → 俄市 → 會安風情</div><div class="s">Spa 鎖 1.5h</div></a>
+        <a class="ov-card" href="#day3"><div class="d">Day 3｜12/18 五</div><div class="t">Poseidon → 安東 → 婚禮 → 回房</div><div class="s">16:00 出發／婚禮後不再出</div></a>
+        <a class="ov-card" href="#day4"><div class="d">Day 4｜12/19 六</div><div class="t">媽媽廚房 → 地標 → 戰爭遺跡 → MARUCO</div><div class="s">可選 Pasteur／回房打包</div></a>
+        <a class="ov-card" href="#day5"><div class="d">Day 5｜12/20 日</div><div class="t">08:40 魯哥離開 → Au Parc → 鬼混</div><div class="s">12:00–14:30 鬼混・15:00 機場</div></a>
+      </div>
+    </section>
+
+    <section id="days">
+      <div class="section-head">
+        <h2>每日行程</h2>
+        <div class="hint">空白＝在民宿・不另列備選店・無晚間 KTV</div>
+      </div>
+
+      <article class="day" id="day1">
+        <div class="day-head">
+          <div>
+            <h3>Day 1｜12/16（三）抵達 + 書街散步 + 精釀</h3>
+            <div class="sub">JX713 → 民宿 → 書街／阮惠 → Pasteur Street</div>
+          </div>
+        </div>
+        <div class="day-body">
+          <div class="slot placeholder"><div class="time">—</div><div><div class="what">上飛機前</div><div class="detail">不另排（桃園 T2 自行）</div></div></div>
+          <div class="slot"><div class="time">14:00</div><div><div class="what">JX713 起飛 TPE T2</div><div class="detail">飛行約 3h50</div></div></div>
+          <div class="slot"><div class="time">16:50</div><div><div class="what">抵達 <a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Tan%20Son%20Nhat%20International%20Airport%20T2" target="_blank" rel="noopener">胡志明機場 SGN T2</a></div></div></div>
+          <div class="slot"><div class="time">16:50–17:40</div><div><div class="what">出關＋領行李</div><div class="detail">抓 50 分鐘</div></div></div>
+          <div class="slot move"><div class="time">17:40–18:30</div><div><div class="what">Grab（7 人座）→ 民宿</div><div class="detail">約 40–50 分（傍晚易塞）</div></div></div>
+          <div class="slot"><div class="time">同時</div><div><div class="what">叫外送 → 送到民宿</div><div class="detail">邊上車邊點</div></div></div>
+          <div class="slot"><div class="time">18:30–19:30</div><div><div class="what">休息＋吃外送</div><div class="detail">1 小時</div></div></div>
+          <div class="slot move"><div class="time">19:30–19:45</div><div><div class="what">Grab → 書街一帶</div><div class="detail">約 10–15 分</div></div></div>
+          <div class="slot"><div class="time">19:45–20:30</div><div><div class="what"><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%C4%90%C6%B0%E1%BB%9Dng%20S%C3%A1ch%20Nguy%E1%BB%85n%20V%C4%83n%20B%C3%ACnh" target="_blank" rel="noopener">書街 (Đường Sách)／阮惠步行街</a></div><div class="detail">輕走、透氣・約 45 分</div></div></div>
+          <div class="slot move"><div class="time">20:30–20:40</div><div><div class="what">走路／短 Grab → 精釀</div><div class="detail">同區約 5–10 分</div></div></div>
+          <div class="slot"><div class="time">20:40–22:10</div><div><div class="what"><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Pasteur%20Street%20Brewing%20Co%20Ho%20Chi%20Minh" target="_blank" rel="noopener">Pasteur Street Brewing Co.</a></div><div class="detail">精釀聊天・約 1.5h・Pasteur, Q1</div></div></div>
+          <div class="slot move"><div class="time">22:10–</div><div><div class="what">Grab → 民宿休息</div><div class="detail">約 10–15 分</div></div></div>
+        </div>
+      </article>
+
+      <article class="day" id="day2">
+        <div class="day-head">
+          <div>
+            <h3>Day 2｜12/17（四）南山牛排 + Miu Miu Spa + 俄羅斯市場 + 會安風情</h3>
+            <div class="sub">Miu Miu 鎖定 1.5h・晚間會安風情（取代 L.V）</div>
+          </div>
+        </div>
+        <div class="day-body">
+          <div class="slot placeholder"><div class="time">—</div><div><div class="what">起床／早餐</div><div class="detail">在民宿</div></div></div>
+          <div class="slot move"><div class="time">11:00–11:20</div><div><div class="what">Grab → 南山牛排</div><div class="detail">約 15–20 分（尖峰可到 25）</div></div></div>
+          <div class="slot"><div class="time">11:20–12:20</div><div><div class="what"><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Beefsteak%20Nam%20S%C6%A1n%20188%20Nam%20K%E1%BB%B3%20Kh%E1%BB%9Fi%20Ngh%C4%A9a" target="_blank" rel="noopener">南山牛排 (Beefsteak Nam Sơn)</a></div><div class="detail">188 Nam Kỳ Khởi Nghĩa, Q3・約 1 小時</div></div></div>
+          <div class="slot move"><div class="time">12:20–12:45</div><div><div class="what">Grab → Miu Miu Spa 4</div><div class="detail">約 15–25 分</div></div></div>
+          <div class="slot placeholder"><div class="time">12:45–13:00</div><div><div class="what">提早到 Spa</div><div class="detail">短緩衝</div></div></div>
+          <div class="slot"><div class="time">13:00–14:30</div><div><div class="what"><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Miu%20Miu%20Spa%204%2055%2F10%20L%C3%AA%20Th%E1%BB%8B%20H%E1%BB%93ng%20G%E1%BA%A5m" target="_blank" rel="noopener">Miu Miu Spa 4</a></div><div class="detail">鎖定 1.5h・55/10 Lê Thị Hồng Gấm, Q1</div></div></div>
+          <div class="slot"><div class="time">14:30–14:45</div><div><div class="what">Spa 後休息</div><div class="detail">15 分鐘</div></div></div>
+          <div class="slot move"><div class="time">14:45–15:00</div><div><div class="what">Grab → 俄羅斯市場</div><div class="detail">約 10–15 分</div></div></div>
+          <div class="slot"><div class="time">15:00–17:15</div><div><div class="what"><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Vi%E1%BB%87t%20Nga%20Mall%20328%20V%C3%B5%20V%C4%83n%20Ki%E1%BB%87t" target="_blank" rel="noopener">俄羅斯市場 (Việt Nga Mall)</a></div><div class="detail">328 Võ Văn Kiệt・約 2h15・17:15 離開吃飯</div></div></div>
+          <div class="slot move"><div class="time">17:15–17:35</div><div><div class="what">Grab → 晚餐</div><div class="detail">俄市→Q5 約 10–20 分</div></div></div>
+          <div class="slot"><div class="time">17:35–18:40</div><div><div class="what"><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Musa%20C%C3%A0%20Ri%20D%C3%AA" target="_blank" rel="noopener">印度咖哩羊 (Musa)</a></div><div class="detail">吃到 18:40</div></div></div>
+          <div class="slot move"><div class="time">18:40–19:05</div><div><div class="what">Grab → 會安風情</div><div class="detail">Q5→Q1 約 20–30 分</div></div></div>
+          <div class="slot"><div class="time">19:10–21:10</div><div><div class="what"><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Hoi%20An%20Sense%2012%20Phan%20Ke%20Binh" target="_blank" rel="noopener">會安風情 (Hoi An Sense)</a></div><div class="detail">Rooftop 6F, 12 Phan Kế Bính・約 2h・文輕聊天</div></div></div>
+          <div class="slot move"><div class="time">21:10–</div><div><div class="what">Grab → 民宿</div><div class="detail">約 10–15 分</div></div></div>
+        </div>
+      </article>
+
+      <article class="day" id="day3">
+        <div class="day-head">
+          <div>
+            <h3>Day 3｜12/18（五）Poseidon Q11 + 安東 + 婚禮</h3>
+            <div class="sub">硬節點：16:00 出發 Chloe・目標 16:40 到・婚禮後直接回民宿（無 Chamber）</div>
+          </div>
+        </div>
+        <div class="day-body">
+          <div class="slot placeholder"><div class="time">—</div><div><div class="what">上午</div><div class="detail">在民宿</div></div></div>
+          <div class="slot move"><div class="time">10:35–11:10</div><div><div class="what">Grab → 波塞冬 Q11</div><div class="detail">約 20–30 分（尖峰可到 35）</div></div></div>
+          <div class="slot"><div class="time">11:10–13:45</div><div><div class="what"><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Buffet%20Poseidon%20The%20Emporium%20184%20L%C3%AA%20%C4%90%E1%BA%A1i%20H%C3%A0nh" target="_blank" rel="noopener">波塞冬自助餐 (Buffet Poseidon Quận 11)</a></div><div class="detail">The Emporium 4F, 184 Lê Đại Hành・13:45 離開</div></div></div>
+          <div class="slot move"><div class="time">13:45–14:05</div><div><div class="what">Grab → 安東市場</div><div class="detail">約 10–15 分</div></div></div>
+          <div class="slot"><div class="time">14:05–14:45</div><div><div class="what"><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Ch%E1%BB%A3%20An%20%C4%90%C3%B4ng%2034%20An%20D%C6%B0%C6%A1ng%20V%C6%B0%C6%A1ng" target="_blank" rel="noopener">安東市場 (Chợ An Đông)</a></div><div class="detail">40 分鐘・速逛／指定買</div></div></div>
+          <div class="slot move"><div class="time">14:45–15:05</div><div><div class="what">Grab → 民宿</div><div class="detail">約 15–25 分</div></div></div>
+          <div class="slot"><div class="time">15:05–16:00</div><div><div class="what">回民宿換衣服</div><div class="detail">約 55 分</div></div></div>
+          <div class="slot move"><div class="time">16:00–16:40</div><div><div class="what">Grab → Chloe Gallery</div><div class="detail">約 30–40 分（週五下午偏塞）</div></div></div>
+          <div class="slot"><div class="time">約 16:40–20:00</div><div><div class="what"><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Chloe%20Gallery%2002-06%20Phan%20V%C4%83n%20Ch%C6%B0%C6%A1ng%20Ph%C3%BA%20M%E1%BB%B9%20H%C6%B0ng" target="_blank" rel="noopener">Chloe Gallery・Artie 婚禮</a></div><div class="detail">02–06 Phan Văn Chương・目標 16:40 到</div></div></div>
+          <div class="slot move"><div class="time">20:00–20:40</div><div><div class="what">Grab → 民宿</div><div class="detail">約 30–40 分・婚禮後直接回房、不再外出</div></div></div>
+        </div>
+      </article>
+
+      <article class="day" id="day4">
+        <div class="day-head">
+          <div>
+            <h3>Day 4｜12/19（六）媽媽廚房 + 市中心文化輕逛 + 戰爭遺跡 + MARUCO</h3>
+            <div class="sub">地標步行＋博物館（取代 VVIP／明心）・晚上可選 Pasteur 或回房打包</div>
+          </div>
+        </div>
+        <div class="day-body">
+          <div class="slot placeholder"><div class="time">—</div><div><div class="what">起床／早餐</div><div class="detail">在民宿</div></div></div>
+          <div class="slot move"><div class="time">11:00–11:15</div><div><div class="what">Grab → 媽媽廚房</div><div class="detail">約 10–15 分</div></div></div>
+          <div class="slot"><div class="time">11:15–12:45</div><div><div class="what"><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=B%E1%BA%BFp%20M%E1%BA%B9%20%E1%BB%86n%20-%20Vietnamese%20Restaurant%20136%2F9%20L%C3%AA%20Th%C3%A1nh%20T%C3%B4n" target="_blank" rel="noopener">媽媽廚房 (Bếp Mẹ Ỉn)</a> <span class="tag tag-card">可刷卡</span></div><div class="detail">Maps：Bếp Mẹ Ỉn - Vietnamese Restaurant・136/9 Lê Thánh Tôn</div></div></div>
+          <div class="slot move"><div class="time">12:45–13:00</div><div><div class="what">走路 → 聖母院／郵政局</div><div class="detail">約 10–15 分走</div></div></div>
+          <div class="slot"><div class="time">13:00–15:00</div><div><div class="what"><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Notre-Dame%20Cathedral%20Basilica%20of%20Saigon" target="_blank" rel="noopener">聖母院大教堂</a>＋<a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Saigon%20Central%20Post%20Office" target="_blank" rel="noopener">中央郵政局</a>＋書街</div><div class="detail">文輕步行・約 2h・拍照／透氣</div></div></div>
+          <div class="slot move"><div class="time">15:00–15:25</div><div><div class="what">Grab → 戰爭遺跡博物館</div><div class="detail">約 15–25 分</div></div></div>
+          <div class="slot"><div class="time">15:25–17:25</div><div><div class="what"><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=War%20Remnants%20Museum%2028%20Vo%20Van%20Tan" target="_blank" rel="noopener">戰爭遺跡博物館 (War Remnants Museum)</a></div><div class="detail">28 Võ Văn Tần, Q3・約 2h・多半至 17:30／18:00 關</div></div></div>
+          <div class="slot"><div class="time">17:25–17:45</div><div><div class="what">館後緩衝／咖啡</div><div class="detail">約 20 分</div></div></div>
+          <div class="slot move"><div class="time">17:45–18:15</div><div><div class="what">Grab → 居酒屋 MARUCO</div><div class="detail">約 20–30 分</div></div></div>
+          <div class="slot"><div class="time">約 18:15–</div><div><div class="what"><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=IZAKAYA%20MARUCO%2046%20M%C3%AA%20Linh" target="_blank" rel="noopener">居酒屋 MARUCO (IZAKAYA MARUCO)</a> <span class="tag tag-card">可刷卡</span></div><div class="detail">46 Mê Linh, Bình Thạnh</div></div></div>
+          <div class="slot move"><div class="time">待定</div><div><div class="what">Grab → <a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Pasteur%20Street%20Brewing%20Co%20Ho%20Chi%20Minh" target="_blank" rel="noopener">Pasteur Street</a> 或回民宿</div><div class="detail">可選短精釀；不想喝就直接回房</div></div></div>
+          <div class="slot"><div class="time">之後</div><div><div class="what">整理行李</div><div class="detail">回民宿後先打包（備隔日 09:30 前退房／寄放）</div></div></div>
+        </div>
+      </article>
+
+      <article class="day" id="day5">
+        <div class="day-head">
+          <div>
+            <h3>Day 5｜12/20（日）回台</h3>
+            <div class="sub">08:40 魯哥離開・Au Parc 上午・鬼混 12:00–14:30・15:00 出發機場</div>
+          </div>
+        </div>
+        <div class="day-body">
+          <div class="slot placeholder"><div class="time">待定</div><div><div class="what">起床（提早）</div></div></div>
+          <div class="slot"><div class="time">08:40</div><div><div class="what">魯哥必須離開</div><div class="detail">硬節點・其餘人續行</div></div></div>
+          <div class="slot"><div class="time">～09:30 前</div><div><div class="what">退房／行李寄放</div><div class="detail">出門前須完成（出發前確認）</div></div></div>
+          <div class="slot"><div class="time">09:30</div><div><div class="what">離開民宿</div><div class="detail">→ Au Parc</div></div></div>
+          <div class="slot move"><div class="time">09:30–09:45</div><div><div class="what">Grab → Au Parc</div><div class="detail">約 10–15 分・目標 09:45 到</div></div></div>
+          <div class="slot"><div class="time">09:45–11:45</div><div><div class="what"><a class="gmap" href="https://maps.app.goo.gl/fLBTDE6RLHeGFjYY9" target="_blank" rel="noopener">Au Parc Café</a> <span class="tag tag-card">可刷卡</span></div><div class="detail">23 Hàn Thuyên・營業 07:30–22:30・約 2h・11:45 離席</div></div></div>
+          <div class="slot move"><div class="time">11:45–12:00</div><div><div class="what">移動 → 鬼混（一郡）</div><div class="detail">約 10–15 分・目標 12:00 到</div></div></div>
+          <div class="slot"><div class="time">12:00–14:30</div><div><div class="what">鬼混（一郡）</div><div class="detail">半套／Cherry 當下選・約 2.5h</div></div></div>
+          <div class="slot move"><div class="time">14:30–14:50</div><div><div class="what">Grab／走路 → 民宿</div><div class="detail">14:30 出發・目標 14:45–14:50 回</div></div></div>
+          <div class="slot"><div class="time">14:50–15:00</div><div><div class="what">取行李／出發前整理</div></div></div>
+          <div class="slot move"><div class="time">15:00–15:50</div><div><div class="what">Grab → SGN T2</div><div class="detail">抓 45–55 分</div></div></div>
+          <div class="slot"><div class="time">約 15:50–18:00</div><div><div class="what">機場報到／安檢／候機</div><div class="detail">起飛前約 2h+</div></div></div>
+          <div class="slot"><div class="time">18:00</div><div><div class="what">JX714 起飛 SGN</div><div class="detail">飛行約 3h20</div></div></div>
+          <div class="slot"><div class="time">22:20</div><div><div class="what">抵達 TPE T2</div></div></div>
+        </div>
+      </article>
+    </section>
+
+    <section id="flights">
+      <div class="section-head"><h2>航班</h2></div>
+      <div class="grid2">
+        <div class="info-card">
+          <h4>去程｜JX713</h4>
+          <ul>
+            <li>12/16（三）TPE 14:00 → SGN 16:50</li>
+            <li>A330・直飛・T2↔T2</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4>回程｜JX714</h4>
+          <ul>
+            <li>12/20（日）SGN 18:00 → TPE 22:20</li>
+            <li>A330・直飛・T2↔T2</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="stay">
+      <div class="section-head">
+        <h2>民宿</h2>
+        <div class="hint">口語只說「民宿」；下面字串給 Grab</div>
+      </div>
+      <div class="info-card">
+        <h4>入住民宿（Airbnb）</h4>
+        <p><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=30D%20H%E1%BB%93%20H%E1%BA%A3o%20H%E1%BB%9Bn%2C%20C%E1%BA%A7u%20%C3%94ng%20L%C3%A3nh" target="_blank" rel="noopener">30D Hồ Hảo Hớn, Cầu Ông Lãnh, Hồ Chí Minh 700000</a></p>
+        <p style="margin-top:8px">Grab 搜：<code>30D Hồ Hảo Hớn</code> 或 <code>30 Hồ Hảo Hớn</code></p>
+        <p style="margin-top:6px">第 1 區・近碧文街／范五老街</p>
+      </div>
+    </section>
+
+    <section id="food">
+      <div class="section-head">
+        <h2>美食清單</h2>
+        <div class="hint">主行程店家・人均約略 TWD</div>
+      </div>
+      <div class="grid2">
+        <div class="food-card">
+          <h4>南山牛排 (Beefsteak Nam Sơn) <span class="tag tag-in">D2</span></h4>
+          <div class="food-meta">牛排・約 1h</div>
+          <p>188 Nam Kỳ Khởi Nghĩa, Q3</p>
+          <p style="margin-top:6px"><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Beefsteak%20Nam%20S%C6%A1n%20188%20Nam%20K%E1%BB%B3%20Kh%E1%BB%9Fi%20Ngh%C4%A9a" target="_blank" rel="noopener">地圖</a></p>
+        </div>
+        <div class="food-card">
+          <h4>印度咖哩羊 (Musa) <span class="tag tag-in">D2</span></h4>
+          <div class="food-meta">晚餐至 18:40</div>
+          <p style="margin-top:6px"><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Musa%20C%C3%A0%20Ri%20D%C3%AA" target="_blank" rel="noopener">地圖</a></p>
+        </div>
+        <div class="food-card">
+          <h4>會安風情 (Hoi An Sense) <span class="tag tag-in">D2</span></h4>
+          <div class="food-meta">中越精緻・約 650–1,300 TWD・D2 19:10–21:10</div>
+          <p>Rooftop／6F, 12 Phan Kế Bính, Q1</p>
+          <div class="must">必點：Cao Lầu、White Rose</div>
+          <p style="margin-top:6px"><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Hoi%20An%20Sense%2012%20Phan%20Ke%20Binh" target="_blank" rel="noopener">地圖</a></p>
+        </div>
+        <div class="food-card">
+          <h4>波塞冬自助餐 (Buffet Poseidon Quận 11) <span class="tag tag-in">D3</span></h4>
+          <div class="food-meta">海鮮放題・約 600–700 TWD</div>
+          <p>The Emporium 4F, 184 Lê Đại Hành, Q11</p>
+          <p style="margin-top:6px"><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Buffet%20Poseidon%20The%20Emporium%20184%20L%C3%AA%20%C4%90%E1%BA%A1i%20H%C3%A0nh" target="_blank" rel="noopener">地圖</a></p>
+        </div>
+        <div class="food-card">
+          <h4>媽媽廚房 (Bếp Mẹ Ỉn) <span class="tag tag-in">D4</span> <span class="tag tag-card">卡</span></h4>
+          <div class="food-meta">傳統越式・約 200–450 TWD</div>
+          <p>Bếp Mẹ Ỉn - Vietnamese Restaurant・136/9 Lê Thánh Tôn</p>
+          <div class="must">必點：椰子炒飯、Bánh Xèo、香茅烤肉</div>
+          <p style="margin-top:6px"><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=B%E1%BA%BFp%20M%E1%BA%B9%20%E1%BB%86n%20-%20Vietnamese%20Restaurant%20136%2F9%20L%C3%AA%20Th%C3%A1nh%20T%C3%B4n" target="_blank" rel="noopener">地圖</a></p>
+        </div>
+        <div class="food-card">
+          <h4>居酒屋 MARUCO (IZAKAYA MARUCO) <span class="tag tag-in">D4</span> <span class="tag tag-card">卡</span></h4>
+          <div class="food-meta">串燒・約 350–700 TWD</div>
+          <p>46 Mê Linh・週日公休</p>
+          <p style="margin-top:6px"><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=IZAKAYA%20MARUCO%2046%20M%C3%AA%20Linh" target="_blank" rel="noopener">地圖</a></p>
+        </div>
+        <div class="food-card">
+          <h4>Au Parc Café <span class="tag tag-in">D5</span> <span class="tag tag-card">卡</span></h4>
+          <div class="food-meta">地中海／中東・D5 09:45–11:45・約 260–520 TWD・營業 07:30–22:30</div>
+          <div class="must">必點：Hummus、Shakshuka</div>
+          <p style="margin-top:6px"><a class="gmap" href="https://maps.app.goo.gl/fLBTDE6RLHeGFjYY9" target="_blank" rel="noopener">地圖</a>・23 Hàn Thuyên</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="night">
+      <div class="section-head">
+        <h2>夜晚</h2>
+        <div class="hint">文輕・無 KTV・D3 婚禮後不再出</div>
+      </div>
+      <div class="grid2">
+        <div class="info-card">
+          <h4>Pasteur Street Brewing Co. <span class="tag tag-in">D1／可選 D4</span></h4>
+          <p><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Pasteur%20Street%20Brewing%20Co%20Ho%20Chi%20Minh" target="_blank" rel="noopener">Pasteur, Q1</a>・在地精釀；D1 主排、D4 MARUCO 後可選</p>
+        </div>
+        <div class="info-card">
+          <h4>書街／阮惠 <span class="tag tag-in">D1</span></h4>
+          <p><a class="gmap" href="https://www.google.com/maps/search/?api=1&query=%C4%90%C6%B0%E1%BB%9Dng%20S%C3%A1ch%20Nguy%E1%BB%85n%20V%C4%83n%20B%C3%ACnh" target="_blank" rel="noopener">Đường Sách</a>・輕走透氣後接精釀</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="grab">
+      <div class="section-head">
+        <h2>Grab 粗估</h2>
+        <div class="hint">起點＝民宿；尖峰再加碼</div>
+      </div>
+      <details class="grab" open>
+        <summary>展開／收合路段表</summary>
+        <table class="simple" style="margin-top:10px">
+          <thead><tr><th>路段</th><th>抓時間</th></tr></thead>
+          <tbody>
+            <tr><td>機場 ↔ 民宿</td><td>40–50 分（尖峰／週日可到 55–60）</td></tr>
+            <tr><td>民宿 ↔ 書街／阮惠／Pasteur</td><td>10–15 分</td></tr>
+            <tr><td>民宿 ↔ 南山牛排</td><td>15–20 分（尖峰可到 25）</td></tr>
+            <tr><td>南山 ↔ Miu Miu Spa 4</td><td>15–25 分</td></tr>
+            <tr><td>Miu Miu ↔ 俄羅斯市場</td><td>10–15 分</td></tr>
+            <tr><td>俄市 ↔ Musa ↔ 會安風情</td><td>10–20／20–30 分</td></tr>
+            <tr><td>民宿 ↔ Poseidon Q11</td><td>20–30 分（尖峰可到 35）</td></tr>
+            <tr><td>Poseidon Q11 ↔ 安東 ↔ 民宿</td><td>10–15／15–25 分</td></tr>
+            <tr><td>民宿 ↔ Chloe ↔ 民宿</td><td>30–40／30–40 分</td></tr>
+            <tr><td>媽媽廚房 → 聖母院／郵政局（走路）</td><td>約 10–15 分</td></tr>
+            <tr><td>書街一帶 ↔ 戰爭遺跡 ↔ MARUCO</td><td>15–25／20–30 分</td></tr>
+            <tr><td>MARUCO ↔ Pasteur／民宿</td><td>20–30 分</td></tr>
+            <tr><td>民宿 ↔ Au Parc</td><td>10–15 分（Grab）</td></tr>
+            <tr><td>Au Parc ↔ 鬼混點 ↔ 民宿</td><td>10–15／10–20 分</td></tr>
+            <tr><td>民宿 → 機場（D5 15:00）</td><td>45–55 分</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <p class="foot" style="margin-top:14px">6 人全程 Grab 一台 7 人座・訂位自行・D5 行李寄放／提早退房出發前確認</p>
+    </section>
+
+    <p class="foot">檔案：life/越南2026/hochiminh-trip-plan-1216.html　·　1216 文輕（對齊草稿；原版見 v1/ 與 GitHub Pages）</p>
+  </div>
+</body>
+</html>

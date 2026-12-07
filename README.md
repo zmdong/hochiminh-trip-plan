@@ -1,5 +1,8 @@
-﻿# 胡志明行程｜2026/12/16–12/20（第一版）
+﻿# 胡志明行程｜2026/12/16–12/20
 
-GitHub Pages: 部署後見 repo Settings → Pages，或 https://zmdong.github.io/hochiminh-trip-plan/
+| 版 | URL |
+|----|-----|
+| **原版**（KTV／雙 Spa） | https://zmdong.github.io/hochiminh-trip-plan/ |
+| **1216 文輕** | https://zmdong.github.io/hochiminh-trip-plan/1216/ |
 
-來源：`life/越南2026/v1/`（鎖定封存版；含晚間 KTV／VVIP／明心）。
+來源：`life/越南2026/`（原版封存於 `v1/`；1216＝根目錄草稿＋`hochiminh-trip-plan-1216.html`）。
